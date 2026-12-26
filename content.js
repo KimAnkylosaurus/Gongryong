@@ -25,6 +25,6 @@ window.SITE_DATA={
  {ref:'chiikawa',title:'치이카와',text:''},
  {ref:'anpan',title:'세균맨',text:'',cp:'빵균'}
  ].map(x=>({...x,type:'genre'}))},
- {ref:'wanted',title:'WANTED',blocks:[{title:'HUSBAND',type:'image',image:'',text:''},{title:'左右',type:'image',image:'',text:''}]},
+ {ref:'wanted',title:'WANTED',blocks:[{title:'HUSBAND',type:'image',image:'',text:''},{title:'左右',type:'image',layout:'pair',image:'',imageRight:'',text:''}]},
  {ref:'prohibition',title:'',symbol:true,blocks:[{title:'',text:''}]}
  ]};

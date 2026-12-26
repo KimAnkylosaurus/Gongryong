@@ -1,13 +1,22 @@
-ANKYLOSAURUS — spacing and accordion update
-Upload index.html, style.css, content.js, app.js, and img/ to the repository root (not the ZIP itself).
-- All six accordions start closed each time the page loads. Click a heading to open or close it.
-- Shared centered 769/837 content width, consistent dividers, header/body padding, three-column gaps,
-  and natural content heights replace the previous fixed expanded heights.
-- DANGER lettering uses opaque original glyph fills without extra masked outlines.
-  Banner border and pictogram pair aligned; WANTED period removed from the actual SVG.
-- Existing saved content, Supabase configuration, image URLs and admin editor retained.
-  Older saved WANTED. title is normalized in memory when its section ref is wanted;
-  no automatic database write. Existing migration/backup handling for unversioned content remains.
-- Verified: JavaScript syntax, mock DOM and Supabase for six closed sections and existing saved data,
-  admin editor, local asset references, SVG XML and rendered danger/wanted art.
-  Live browser layout, authentication and deployment have not been verified or changed.
+ANKYLOSAURUS | 섹션별 편집과 WANTED 사진
+
+GitHub Pages 적용
+압축을 풀고 index.html, app.js, content.js, style.css, img 폴더를 기존 저장소 루트에 올립니다.
+직전 Spacing-Fix 버전에서 업데이트한다면 img 폴더는 이전과 동일해 생략해도 됩니다.
+ZIP 자체나 상위 폴더로 올리지 마세요. 기존 Supabase 설정을 사용하며 SQL 변경은 필요 없습니다.
+
+홈페이지 편집
+1. 페이지 하단 ADMIN LOGIN으로 로그인합니다.
+2. PC는 왼쪽 메뉴, 모바일은 위쪽 목록에서 편집할 섹션을 선택합니다.
+3. 섹션 안의 항목 제목을 누르면 해당 항목을 열고 닫을 수 있습니다.
+4. 섹션을 옮겨도 입력한 내용은 편집 화면에 남습니다. 미리보기에서 편집한 섹션을 확인한 뒤 돌아올 수 있습니다.
+5. '홈페이지 저장'을 누르면 변경한 모든 섹션이 한 번에 공개 사이트에 반영됩니다.
+   저장 전에 페이지를 새로고침하거나 닫으면 수정 사항이 사라질 수 있습니다.
+   '백업'은 현재 편집 중인 내용을 content.js 형식으로 내려받습니다.
+
+WANTED
+- HUSBAND 항목을 펼치면 위쪽 구절판 사진 한 장을 수정할 수 있습니다.
+- 左右에는 左 왼쪽 사진과 右 오른쪽 사진을 각각 선택합니다. 기존 사진은 왼쪽에 유지됩니다.
+- 사진을 선택하면 기존 site-images 저장소로 업로드합니다. 공개 페이지에는 홈페이지 저장 후 반영됩니다.
+- '빼기'는 선택한 칸의 사진 연결만 해제합니다. 저장소의 원본 파일은 삭제하지 않습니다.
+- 휴대폰에서도 아래 두 사진이 나란히 보입니다. 비율을 유지하며 잘리지 않도록 표시합니다.
