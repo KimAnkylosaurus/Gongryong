@@ -1,5 +1,5 @@
-window.SITE_DATA={profile:{title:'ANKYLOSAURUS',name:'안킬로사우루스',age:'20 ↗↗',bio:'소년만화 위주 잡식계정\n인성문제남 ♥ 나',image:'',social:'X',url:'',top:'PERSONAL ARCHIVE',year:'EST. 2026',footer:'© ANKYLOSAURUS 2026'},labels:{favorites:'FAVORITES',ships:'SHIPS',status:'STATUS'},sections:[
-{title:"JOJO'S BIZARRE ADVENTURE",blocks:[{title:'FAVORITES',type:'grid',text:'누 미키타카조 은시 · 훈가미 유야 · 부차라티 · 아바키오 · 프로슈토 · 키라 요시카게 · 디아볼로 · 리조토 · 티치아노 · 나르시소 안나수이 · 웨더 리포트'},{title:'SHIPS',text:'장억'},{title:'STATUS',text:'스틸볼런'}]},
+window.SITE_DATA={profile:{title:'ANKYLOSAURUS',name:'안킬로사우루스',age:'20 ↬↝↑',bio:'쇼타부터 할아버지까지\n백악기부터 살아남은 유사충',image:'',social:'X',url:'',top:'PERSONAL ARCHIVE',year:'EST. 2026',footer:'© ANKYLOSAURUS 2026'},labels:{favorites:'FAVORITES',ships:'SHIPS',status:'STATUS'},sections:[
+{title:"JOJO'S BIZARRE ADVENTURE",blocks:[{title:'♥',type:'grid',text:'누 미키타카조 은시 · 훈가미 유야 · 부차라티 · 아바키오 · 프로슈토 · 키라 요시카게 · 디아볼로 · 리조토 · 티치아노 · 나르시소 안나수이 · 웨더 리포트'},{title:'SHIPS',text:'장억'},{title:'STATUS',text:'스틸볼런'}]},
 {title:'呪術廻戦',blocks:[{title:'FAVORITES',type:'grid',text:'후시구로 토우지 · 젠인 나오야 · 게토 스구루 · 이타도리 유지 · 료멘 스쿠나 · 나나미 켄토 · 고죠 사토루 · 카모 노리토시 · 히구루마 히로미'},{title:'SHIPS',text:''},{title:'STATUS',text:'애니 분량까지 봄'}]},
 {title:'CHAINSAW MAN',blocks:[{title:'FAVORITES',type:'grid',text:'요시다 히로후미 · 덴지 · 하야카와 아키 · 노모 · 키시베'},{title:'SHIPS',text:''}]},
 {title:'AND MORE.',blocks:[
