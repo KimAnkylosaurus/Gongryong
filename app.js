@@ -1,12 +1,17 @@
 'use strict';
 let data=structuredClone(window.SITE_DATA);const app=document.querySelector('#app');const wantsEdit=new URLSearchParams(location.search).has('edit');let editing=false;let previousContent=null;const db=window.supabase?.createClient('https://xbcubutoxzdjvwxiuxzq.supabase.co','sb_publishable_Q1EGjwGonnASGmCafOYAtg_hIGDZgCm');const admin='21164b73-5220-4f7b-baf0-05e1c38bef9f';let busy=false;
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+function rich(n,text){
+ const parts=String(text??'').split(/(\*\*[^*\n]+\*\*)/g);
+ for(const part of parts){if(part.startsWith('**')&&part.endsWith('**')&&part.length>4)n.append(el('strong','inline-bold',part.slice(2,-2)));else n.append(document.createTextNode(part))}return n
+}
+function richEl(tag,cls,text){return rich(el(tag,cls),text)}
 function svg(tag,attrs){const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n}
 function heading(title,symbol=false){const lines=title==='ANKYLOSAURUS'?['ANKYLO','SAURUS']:title==="JOJO'S BIZARRE ADVENTURE"?["JOJO'S BIZARRE",'ADVENTURE']:[title||'NEW SECTION'];const h=svg('svg',{viewBox:`0 0 340 ${symbol?112:lines.length*100}`,class:'display','aria-hidden':'true'});if(symbol){h.append(svg('circle',{cx:55,cy:56,r:40,stroke:'currentColor','stroke-width':20,fill:'none'}),svg('path',{d:'M27 28 L83 84',stroke:'currentColor','stroke-width':20}));return h}lines.forEach((line,i)=>{const t=svg('text',{x:3,y:78+i*100,'font-size':78,fill:'currentColor',textLength:334,lengthAdjust:'spacingAndGlyphs','font-family':/[\u3000-\u9fff]/.test(line)?'Noto Serif JP, serif':'Anton, Impact, sans-serif'});t.textContent=line;h.append(t)});return h}
 function safeURL(value){if(!value)return '';try{const u=new URL(value,location.href);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
 function image(parent,path,alt){const url=safeURL(path);if(url){const im=el('img');im.src=url;im.alt=alt;im.loading='lazy';parent.append(im)}else parent.append(el('div','placeholder','IMAGE'))}
 function list(text){return (text||'').split(/ · |\n/).map(v=>v.trim()).filter(Boolean)}
-function names(parent,text,highlight){const g=el('div','names');const strong=new Set(list(highlight));for(const n of list(text))g.append(el('span',strong.has(n)?'highlight':'',n));parent.append(g)}
+function names(parent,text,highlight){const g=el('div','names');const strong=new Set(list(highlight));for(const n of list(text))g.append(richEl('span',strong.has(n.replace(/\*\*/g,''))?'highlight':'',n));parent.append(g)}
 function asset(path,alt,cls){const im=el('img',cls,undefined);im.src=path;im.alt=alt;return im}
 const artTitles={jojo:"JOJO'S BIZARRE ADVENTURE",jujutsu:'呪術廻戦',chainsaw:'CHAINSAW MAN',more:'AND MORE',wanted:'WANTED'};
 function titleView(s){if(s.symbol)return asset('img/prohibition.svg','지뢰','section-logo');if(artTitles[s.ref]===s.title)return asset('img/'+s.ref+(s.ref==='jojo'?'.png':'.svg'),s.title,'section-logo');return heading(s.title)}
@@ -28,7 +33,7 @@ function render(){
  const mast=el('header','mast');mast.append(asset('img/danger.svg','DANGER DINO ATTACK!','danger-art'));
  const hero=el('div','hero');hero.append(p.title==='ANKYLOSAURUS'?asset('img/ankylosaurus.svg',p.title,'name-art'):heading(p.title));mast.append(hero);app.append(mast);
  const profile=el('div','profile');if(p.image)image(profile,p.image,p.name);
- profile.append(el('p','profile-copy',[p.age,p.bio].filter(Boolean).join('\n')));
+ profile.append(richEl('p','profile-copy',[p.age,p.bio].filter(Boolean).join('\n')));
  if(safeURL(p.url)){const a=el('a','',p.social+' ↗');a.href=safeURL(p.url);a.rel='noopener noreferrer';profile.append(a)}app.append(profile);
  for(const s of data.sections){
   const d=el('details');d.open=false;d.dataset.kind=s.symbol?'prohibition':s.ref||'custom';
@@ -37,12 +42,12 @@ function render(){
   for(const b of s.blocks){
    if(!b.text&&!b.cp&&!b.status&&!b.image&&!b.note&&b.type!=='image'&&b.type!=='genre')continue;
    const box=el('div','block '+(b.type==='genre'?'genre':''));if(b.ref)box.dataset.ref=b.ref;
-   if(b.title)box.append(el('h2','',b.title));
-   if(b.note)box.append(el('p','genre-note',b.note));
+   if(b.title)box.append(richEl('h2','',b.title));
+   if(b.note)box.append(richEl('p','genre-note',b.note));
    if(b.type==='genre'&&b.text)box.append(el('h3','heart-label',data.labels.favorites));
-   if(['grid','genre'].includes(b.type)&&b.text)names(box,b.text,b.highlight);else if(b.text)box.append(el('p',b.emphasis?'highlight':'',b.text));
-   if(b.cp)box.append(el('h3','cp-label',data.labels.ships),el('p','highlight',b.cp));
-   if(b.status)box.append(el('h3','progress-label',data.labels.status),el('p','',b.status));
+   if(['grid','genre'].includes(b.type)&&b.text)names(box,b.text,b.highlight);else if(b.text)box.append(richEl('p',b.emphasis?'highlight':'',b.text));
+   if(b.cp)box.append(el('h3','cp-label',data.labels.ships),richEl('p','highlight',b.cp));
+   if(b.status)box.append(el('h3','progress-label',data.labels.status),richEl('p','',b.status));
    if(isPair(b)){
     const pair=el('div','wanted-pair');
     for(const [key,alt] of [['image','左'],['imageRight','右']]){
@@ -88,6 +93,19 @@ function field(parent,obj,key,label,multi=false,onChange){
  n.value=obj[key]??'';
  if(multi)n.rows=3;
  n.oninput=()=>{obj[key]=n.value;changed();onChange?.(n.value)};
+ if(['bio','text','note','cp','status'].includes(key)&&obj!==data.labels){
+  const bar=el('div','bold-toolbar'),button=el('button','bold-button','B · 핑크 강조');button.type='button';
+  button.onmousedown=e=>e.preventDefault();
+  button.onclick=()=>{if(busy)return;const a=n.selectionStart??0,z=n.selectionEnd??a,v=n.value;let start=a,end=z;
+   if(a===z){start=0;end=v.length}if(start===end){n.focus();return}
+   const selected=v.slice(start,end);let replacement;
+   if(selected.startsWith('**')&&selected.endsWith('**'))replacement=selected.slice(2,-2);
+   else if(v.slice(start-2,start)==='**'&&v.slice(end,end+2)==='**'){start-=2;end+=2;replacement=selected}
+   else replacement=selected.split('\n').map(line=>line?'**'+line+'**':'').join('\n');
+   n.setRangeText(replacement,start,end,'select');n.dispatchEvent(new Event('input',{bubbles:true}));n.focus();
+  };
+  bar.append(button,el('span','','글자를 선택하고 B를 누르면 핑크색 굵은 글씨가 됩니다.'));l.append(bar);
+ }
  l.append(n);parent.append(l);return n
 }
 function check(parent,obj,key,label,fn){

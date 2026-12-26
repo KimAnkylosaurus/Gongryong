@@ -29,7 +29,7 @@ details:not([open])>.body,.body:empty{display:none}
 .block h2,.block h3{font-size:max(15px,calc(24 * var(--u)));font-weight:900;margin:0;line-height:1.2;color:var(--pink)}
 .names{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:max(8px,calc(12 * var(--u)));row-gap:max(6px,calc(8 * var(--u)));font-size:max(12px,calc(17 * var(--u)));line-height:1.35;overflow-wrap:anywhere;color:var(--muted)}
 .body p{white-space:pre-wrap;font-size:max(12px,calc(17 * var(--u)));line-height:1.5;margin:0;color:var(--muted);overflow-wrap:anywhere}
-.body .highlight{color:var(--pink);font-weight:800}
+.body .highlight{color:var(--pink);font-weight:900}
 .body img{max-width:100%;height:auto;display:block}
 .placeholder{border:1px solid var(--pink);min-height:max(64px,calc(100 * var(--u)));display:grid;place-items:center;padding:max(12px,calc(20 * var(--u)));font-size:max(12px,calc(16 * var(--u)))}
 details[data-kind=more] .body{gap:0}
@@ -146,3 +146,5 @@ body.editing{background:#f3f3f4;color:#17171a;overflow:hidden}
 }
 @media(max-width:360px){.photo-pair .actions{grid-template-columns:1fr}.photo-preview{font-size:11px}}
 .admin-shell [hidden]{display:none!important}
+
+.inline-bold{font-weight:900;color:var(--pink)}.bold-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bold-toolbar span{font-size:12px;font-weight:400}.admin-shell .bold-button{font-weight:800;padding:5px 10px;min-height:32px}
