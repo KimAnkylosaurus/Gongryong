@@ -1,16 +1,15 @@
-ANKYLOSAURUS — Figma design update
-Unzip and upload index.html, style.css, content.js, app.js and img/ to the existing repository root.
-Do not upload the ZIP itself. Existing Supabase configuration and data schema are unchanged.
-Figma reference: 837px wide. DANGER (26,69) 786×225; title (35,359) 769×162;
-profile (36,569) width 769; JoJo logo (56,868) 696×359.
-Section top coordinates: 799, 1681, 2199, 2598, 5293, 5913; footer 6228.
-These are reference positions for expanded sections. Actual sections grow with content and
-move up on collapse; mobile scales layout and sets a minimum readable text size.
-The profile text starts 71px below its top as exported; the pink block grows by 28px
-to accommodate all three 45px lines, with its following gap reduced by 28px.
-JoJo exported title had an off-canvas coordinate; the supplied logo replaces it.
-CHAINSAW MAN fits its header width rather than overflowing.
-The supplied prohibition SVG contains a circle only; a diagonal line was added as a separate overlay.
-Saved custom Supabase content takes priority. Unchanged old default age/bio/JoJo favorites heading
-are updated in memory to the new Figma default. Nothing writes to Supabase until admin saves.
-No production deployment performed. Browser runtime was unavailable; check layout and login on live site.
+ANKYLOSAURUS — Final Figma design, 2026-12-27
+Upload index.html, style.css, content.js, app.js, and img/ to the repository root (do not upload the ZIP itself).
+
+Reference: final provided SVG frame 837 × 7446 px; export canvas extends to 2905 px because of overflow.
+Original section top positions: 822 / 1592 / 2102 / 2601 / 5982 / 6627; footer 7295.
+Header: DANGER x23.5 y72 w786 h225; ANKYLOSAURUS x35 y359 w769 h162;
+profile x34 y572 w769 h178; JoJo x56 y868 w696 h359.
+Section positions are targets for expanded original content at 837px; editable content, font metrics,
+and smaller screens can change actual positions. Out-of-frame duplicate JoJo lettering omitted;
+CHAINSAW MAN compressed horizontally to fit. Original vector heading outlines are used until title is edited.
+Names are real HTML text, with editable pink-bold highlight names. Existing Supabase table/bucket/admin config retained.
+New Figma default content is shown for old unversioned data, keeping profile image/link and WANTED images.
+Old stored data is not written automatically. Admin editor offers previous database-content backup before first save.
+Saving first requires confirmation to replace the old content. Live database/auth not tested; mock DOM/Supabase
+test confirms default rendering and migration/editor flow. No production deployment performed.
